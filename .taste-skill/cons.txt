@@ -1,0 +1,117 @@
+consistency  http://localhost:5173/
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  5 screens  2 FAIL  13 WARN
+  FAIL focus-visible   div.visit__panel > div.visit__cols > div > a.visit__address  "ТЦ Ncity Астана"
+       Tab stop 8, a "ТЦ Ncity Астана": the focus lands on something you cannot see
+       fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  WARN copy-headline   div.wrap > div.hero-text.hero__grid > div.hero__text > h1.hero__title  "СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY"
+       "СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY": no category known to check it against (pass --category, or write the <title> as "Name: what it is for whom")  [1440-01-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-headline   div.wrap > div.hero-text.hero__grid > div.hero__text > h1.hero__title  "СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY"
+       the h1 has 1 word (2 to 8 read at a glance)  [1440-02-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-buttons    div.wrap > div.split > div.visit__panel > a.btn.btn--ghost  "МАРШРУТ В 2ГИС"
+       "МАРШРУТ В 2ГИС" does not start with a verb (book, buy, try, start, get, see...)  [1440-07-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN copy-actions    div#root > header.nav > div.wrap.nav__inner > a.btn.btn--solid  "ЗАПИСАТЬСЯ"
+       2 labels for one target /77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%88%D0%BE%D1%83%D1%80%D1%83%D0%BC%20YESSET%20home.: "ЗАПИСАТЬСЯ", "ЗАПИСАТЬСЯ НА ВИЗИТ"  [1440-03-copy-actions.jpg]
+       fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  WARN section-gaps    section#top / section#visit
+       169px between these sections, -36% against the median 263px  [1440-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#visit / section#catalog
+       357px between these sections, +36% against the median 263px  [1440-10-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN link-styles     div.hero-text.hero__grid > div.hero__text > div.hero__actions > a.text-link  "СМОТРЕТЬ КАТАЛОГ"
+       text links in 3 looks: no line, regular (1, like "СМОТРЕТЬ КАТАЛОГ"); border 1px, regular (1, like "ТЦ Ncity Астана"); underline, regular (2, like "Instagram @yesset.ho")  [1440-04-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN split-align     section#top > div.wrap > div.hero-text.hero__grid  "СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY Комплект"
+       the splits sit two ways: 1 to the top of the taller side ("СОВРЕМЕННАЯ КЛАССИКА В"); 1 to the middle of the taller side ("Мебель такого уровня в")  [1440-05-split-align.jpg]
+       fix: set every split one way: the text to the top of its visual, or every one centred on it
+  WARN hero-enter      section#top
+       the hero does not enter on load: no head line setting html.m-enter (motion.md, The hero's entrance)  [1440-06-hero-enter.jpg]
+       fix: put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter
+  WARN moment-none     (the page)
+       a place page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page place --photo) and mount it in its own section
+  WARN skip-link       div#root > a.skip-link  "Перейти к содержанию"
+       the first Tab stop is "Перейти к содержанию", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN share-meta      head
+       the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own
+       fix: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  WARN assumed         div.split > div.visit__panel > div.visit__cols > dl.visit__hours  "Пн–Пт 10:00–21:00 Сб–Вс 10:00–22:00"
+       1 fact marked as assumed, for the report: "Пн–Пт 10:00–21:00 Сб–Вс 10:00–22:00"  [1440-09-assumed.jpg]
+       fix: list each assumed fact in the report for the client to confirm, or take it from the brief
+  FAIL container-edges div#root  "Перейти к содержаниюYSSThomeШоурумКатало"
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+
+390x844  7 screens  1 FAIL  2 WARN
+  FAIL scroll-reveal   div#root > footer.closing.screen  "ПРИХОДИТЕ ПОСМОТРЕТЬ ВЖИВУЮ Покажем комп"
+       starts "color" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on a.btn.btn--solid  [390-03-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN busy-ground     li.set-card:nth-of-type(3) > button.set-card__button > span.set-card__meta > span.set-card__summary  "Minotti. Диван, журнальный столик, книжн"
+       text over a detailed part of a picture (its ground changes by 1.4 L* from one pixel to the next under the words)  [390-02-busy-ground.jpg]
+       fix: move the text to a calm part of the picture, or put it on a panel
+  WARN link-styles     div.hero-text.hero__grid > div.hero__text > div.hero__actions > a.text-link  "СМОТРЕТЬ КАТАЛОГ"
+       text links in 3 looks: no line, regular (1, like "СМОТРЕТЬ КАТАЛОГ"); border 1px, regular (1, like "ТЦ Ncity Астана"); underline, regular (2, like "Instagram @yesset.ho")  [390-01-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  SKIP hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                SKIP scroll-linked          
+  FAIL scroll-reveal          PASS pinned                 SKIP loop-pause             
+  SKIP reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              PASS text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              PASS copy-headings          WARN copy-buttons           
+  WARN copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  WARN busy-ground            WARN section-gaps           PASS proximity              
+  PASS hole                   PASS links                  SKIP forms                  
+  PASS photo-upscale          PASS photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             WARN link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                WARN split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  WARN hero-enter             WARN moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            PASS section-height         
+  PASS section-air            PASS one-section            PASS one-heading            
+  FAIL container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             FAIL focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              WARN share-meta             
+  PASS action-repeat          PASS map-link               PASS open-now               
+  WARN assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  3 FAIL  15 WARN  (crops and report.json in C:\Users\yessetoy\AppData\Local\Temp\taste-skill-consistency\localhost-5173)

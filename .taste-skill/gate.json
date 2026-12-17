@@ -1,0 +1,228 @@
+{
+ "start": "2026-12-11T07:33:35.251Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-11T07:57:32.864Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 7,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-11T08:02:45.633Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-11T08:05:26.404Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:5173/",
+  "root": null,
+  "kind": "place",
+  "category": "мебель современной классики, шоурум",
+  "primary": "Записаться на визит",
+  "rounds": 3,
+  "start": "2026-12-11T07:33:35.251Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "8981d095a3bfe64b:6f1f5295",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "8981d095a3bfe64b",
+ "page": "http://localhost:5173/",
+ "found": {
+  "fails": [
+   {
+    "check": "container-edges",
+    "where": "div#root \"Перейти к содержаниюYSSThomeШоурумКатало\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Перейти к содержаниюYSSThomeШоурумКатало\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "section#catalog > div.wrap > p.catalog__more \"Также в шоуруме: Fendi, Versace, Roberto\"",
+    "msg": "body text over a picture reads at 1.5:1 at its worst tenth (needs 4.5:1), on a busy ground",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "section#catalog > div.wrap > p.catalog__more \"Также в шоуруме: Fendi, Versace, Roberto\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "div#root > footer.closing.screen \"ПРИХОДИТЕ ПОСМОТРЕТЬ ВЖИВУЮ Покажем комп\"",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headline",
+    "where": "div.wrap > div.hero-text.hero__grid > div.hero__text > h1.hero__title \"СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY\"",
+    "msg": "\"СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#top / section#visit",
+    "msg": "169px between these sections, -36% against the median 264px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#visit / section#catalog",
+    "msg": "358px between these sections, +36% against the median 264px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-align",
+    "where": "section#top > div.wrap > div.hero-text.hero__grid \"СОВРЕМЕННАЯ КЛАССИКА В ТЦ NCITY Комплект\"",
+    "msg": "the splits sit two ways: 1 to the top of the taller side (\"СОВРЕМЕННАЯ КЛАССИКА В\"); 1 to the middle of the taller side (\"Мебель такого уровня в\")",
+    "fix": "set every split one way: the text to the top of its visual, or every one centred on it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "div#root > a.skip-link \"Перейти к содержанию\"",
+    "msg": "the first Tab stop is \"Перейти к содержанию\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "div#root > header.nav > div.wrap.nav__inner > a.btn.btn--solid:nth-of-type(2) \"записаться на визит\"",
+    "msg": "\"записаться на визит\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "assumed",
+    "where": "div.split > div.visit__panel > div.visit__cols > dl.visit__hours \"Пн–Пт 10:00–21:00 Сб–Вс 10:00–22:00\"",
+    "msg": "1 fact marked as assumed, for the report: \"Пн–Пт 10:00–21:00 Сб–Вс 10:00–22:00\"",
+    "fix": "list each assumed fact in the report for the client to confirm, or take it from the brief",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "footer.closing.screen > div.wrap.closing__inner > div.split > figure.closing__photo.mo-pd",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 104,
+   "layout": 20
+  }
+ },
+ "open": [
+  {
+   "check": "contrast",
+   "where": "section#catalog > div.wrap > p.catalog__more \"Также в шоуруме: Fendi, Versace, Roberto\"",
+   "msg": "body text over a picture reads at 1.5:1 at its worst tenth (needs 4.5:1), on a busy ground",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "section#catalog > div.wrap > p.catalog__more \"Также в шоуруме: Fendi, Versace, Roberto\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "container-edges",
+   "where": "div#root \"Перейти к содержаниюYSSThomeШоурумКатало\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Перейти к содержаниюYSSThomeШоурумКатало\""
+   ],
+   "reason": "React mounts the app into div#root; the page inside it is header.nav, main of sections, footer.closing and nav.actionbar as the skill asks."
+  }
+ ],
+ "warnCount": 9,
+ "at": "2026-12-11T08:05:26.406Z",
+ "openTold": true
+}

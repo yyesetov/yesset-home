@@ -1,0 +1,7 @@
+[
+  {
+    "check": "container-edges",
+    "target": "div#root",
+    "reason": "React mounts the app into div#root; the page inside it is header.nav, main of sections, footer.closing and nav.actionbar as the skill asks."
+  }
+]
